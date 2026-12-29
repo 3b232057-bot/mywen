@@ -66,6 +66,8 @@
   .nav nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
   .nav nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px;padding:9px 11px;border-radius:8px}
   .nav nav a:hover,.nav nav a.active{color:var(--vermilion-deep);background:var(--paper-2)}
+  .nav nav a.login-btn{background:var(--vermilion);color:#fff;border-radius:999px;padding:8px 14px;margin-left:6px}
+  .nav nav a.login-btn:hover{background:var(--vermilion-deep);color:#fff}
 
   /* hero */
   .hero{padding:56px 0 30px;display:grid;grid-template-columns:1.25fr .85fr;gap:44px;align-items:center}
@@ -200,7 +202,8 @@
     .nav{flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}
     .brand{padding:6px 4px}
     .nav nav{order:3;flex-basis:100%;margin-left:0;flex-wrap:nowrap;justify-content:space-between;gap:0}
-    .nav nav a{padding:8px 6px;font-size:14px;white-space:nowrap}
+    .nav nav a{padding:8px 5px;font-size:14px;white-space:nowrap}
+    .nav nav a.login-btn{padding:7px 10px;margin-left:2px}
     section{padding-top:48px;scroll-margin-top:112px}
   }
 </style>
@@ -216,6 +219,7 @@
       <a href="#certs">證照</a>
       <a href="#experience">經歷</a>
       <a href="#contact">聯絡</a>
+      <a class="login-btn" href="https://github.com/3b232057-bot/myweb" target="_blank" rel="noopener">本人登入</a>
     </nav>
   </div>
 </header>
@@ -502,7 +506,7 @@
   // 導覽目前位置
   var links = document.querySelectorAll(".nav nav a");
   var map = {};
-  links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+  links.forEach(function(a){ var h=a.getAttribute("href"); if(h && h.charAt(0)==="#") map[h.slice(1)] = a; });
   if ("IntersectionObserver" in window) {
     var so = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
